@@ -49,7 +49,7 @@ THEMES = {
     "career":  ((6, 9, 18),    (18, 30, 58),   (140, 175, 220)),   # navy + steel blue
     "fitness": ((8, 8, 9),     (34, 32, 31),   (196, 140, 92)),    # graphite + bronze
     "money":   ((7, 7, 10),    (30, 28, 24),   (212, 178, 106)),   # charcoal + gold
-    "mindset": ((5, 6, 9),     (28, 31, 38),   (196, 202, 212)),   # black + silver
+    "mindset": ((5, 6, 9),     (28, 31, 38),   (150, 178, 214)),   # black + platinum
 }
 DESIGNS = ["beam", "horizon", "arc", "monolith", "grid", "ridge"]
 
@@ -95,7 +95,8 @@ def quote_from_llm(theme, used, key):
     }[theme]
     prompt = (
         f"Write ONE original motivational line for {goals}.\n"
-        "Rules: 3-6 words ideal, 8 max. Title Case. Direct and punchy. No clichés "
+        "Rules: 2-5 words, 6 max. Simple everyday words a 12-year-old knows. Title Case. "
+        "Direct and powerful, like a command or a hard truth. No metaphors to decode. No clichés "
         "(no 'hustle', 'grind', 'believe in yourself', 'never give up', 'dream big'). "
         "No quotation marks, no author, no emoji, no explanation.\n"
         f"Must differ clearly from these recent lines: {recent}\n"
@@ -142,6 +143,7 @@ def procedural_background(theme, design, rng):
     # soft overall gradient (lighter around 40% height where the light lives)
     g = np.exp(-((y - 0.42) ** 2) / 0.09)
     img += (mid - base) * g[..., None] * 0.9
+    base_img = img.copy()
 
     if design == "beam":
         # diagonal light shaft from the top corner
@@ -202,12 +204,33 @@ def procedural_background(theme, design, rng):
             rim = np.exp(-((y - ridge) ** 2) / 0.000004) * (0.5 - i * 0.15)
             img += acc * rim[..., None] * 0.6
 
-    # vignette, dark band behind the text zone for readability, film grain
+    # richer light: amplify everything the design added on top of the base gradient
+    img = base_img + (img - base_img) * 1.45
+
+    # soft atmospheric bloom behind the light source area
+    img += acc * (np.exp(-((x - 0.5) ** 2) / 0.18 - ((y - 0.40) ** 2) / 0.03))[..., None] * 0.05
+
+    # floating dust / bokeh particles in the upper-middle air, never in the text zone
+    dust = np.zeros((H // 4, W // 4), np.float32)
+    n = 140
+    px_ = rng.uniform(0, W // 4, n).astype(int)
+    py_ = (rng.beta(2.2, 3.5, n) * (H // 4) * 0.62).astype(int)
+    dust[np.clip(py_, 0, H // 4 - 1), np.clip(px_, 0, W // 4 - 1)] = rng.uniform(0.3, 1.0, n)
+    dust_img = Image.fromarray((dust * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6))
+    dust_img = dust_img.resize((W, H), Image.BICUBIC)
+    d = np.asarray(dust_img).astype(np.float32) / 255
+    img += acc * (d * 1.6)[..., None] * 0.35
+
+    # vignette, dark band behind the text zone for readability
     vig = 1.0 - 0.55 * (((x - 0.5) * 1.6) ** 2 + ((y - 0.45) * 1.1) ** 2)
     img *= np.clip(vig, 0.25, 1.0)[..., None]
-    band = 1.0 - 0.35 * np.exp(-((y - 0.66) ** 2) / 0.012)
+    band = 1.0 - 0.38 * np.exp(-((y - 0.66) ** 2) / 0.012)
     img *= band[..., None]
-    img += rng.normal(0, 0.012, (H, W, 1)).astype(np.float32)
+
+    # fine metallic grain: stronger in lit areas, faint in shadows, slightly tinted
+    lum = img.mean(axis=2, keepdims=True)
+    grain = rng.normal(0, 1, (H, W, 1)).astype(np.float32)
+    img += grain * (0.006 + lum * 0.05) * (0.7 + 0.3 * acc)
     return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGB")
 
 
@@ -264,22 +287,71 @@ def wrap(text, font, max_w, draw):
     return lines
 
 
-def render_text(bg, quote, theme, date):
+def highlight_count(words):
+    """How many trailing words get the accent colour.
+    Two-sentence quotes ("Stop Waiting. Start Becoming.") -> the second sentence.
+    Otherwise the last word, or the last two when the last word is short ("Entry Fee.")."""
+    for i in range(len(words) - 1, 0, -1):
+        if words[i - 1].endswith((".", "!", "?")):
+            n = len(words) - i
+            if n <= 3:
+                return n
+            break
+    last = words[-1].strip(".,!?")
+    filler = {"and", "the", "is", "a", "an", "to", "of", "in", "for", "on", "with", "your", "you", "it"}
+    if len(last) <= 4 and len(words) >= 3 and words[-2].lower().strip(",") not in filler:
+        return 2
+    return 1
+
+
+def balanced_lines(text, font, max_w, draw, max_lines=3):
+    """Split into the fewest lines that fit, choosing break points that keep lines even
+    and prefer breaking right after a full stop."""
+    from itertools import combinations
+    words = text.split()
+    n = len(words)
+    for k in range(1, min(max_lines, n) + 1):
+        best, best_score = None, None
+        for cuts in combinations(range(1, n), k - 1):
+            idx = (0,) + cuts + (n,)
+            lines = [" ".join(words[idx[i]:idx[i + 1]]) for i in range(k)]
+            widths = [draw.textlength(l, font=font) for l in lines]
+            if max(widths) > max_w:
+                continue
+            score = max(widths) - min(widths)
+            score -= sum(400 for c in cuts if words[c - 1].endswith((".", "!", "?")))
+            score += sum(300 for c in cuts if c == n - 1)   # avoid a lone last word
+            if best_score is None or score < best_score:
+                best, best_score = lines, score
+        if best:
+            return best
+    return wrap(text, font, max_w, draw)
+
+
+def render_text(bg, quote, theme, date, day_no=None):
     acc = THEMES[theme][2]
+    hi = tuple(min(255, int(c * 0.8 + 255 * 0.2)) for c in acc)   # accent, lifted for legibility
+    white = (244, 244, 240)
     img = bg.convert("RGBA")
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     max_w = int(W * 0.80)
 
     # largest size that fits in <= 3 lines
-    for size in range(230, 100, -6):
+    # short quotes get bigger type (up to ~300 px); long ones shrink to fit
+    start_size = 300 if len(quote.split()) <= 4 else 250
+    for size in range(start_size, 100, -6):
         font = ImageFont.truetype(str(FONT_BOLD), size)
-        lines = wrap(quote, font, max_w, d)
+        lines = balanced_lines(quote, font, max_w, d)
         if len(lines) <= 3 and all(d.textlength(l, font=font) <= max_w for l in lines):
             break
     lh = int(size * 1.12)
     block_h = lh * len(lines)
     top = int(H * 0.63) - block_h // 2   # centre of quote at 63% height (lower-middle)
+
+    words = quote.split()
+    first_hi = len(words) - highlight_count(words)
+    space = d.textlength(" ", font=font)
 
     # accent rule above
     rule_w, rule_y = 140, top - 120
@@ -290,21 +362,33 @@ def render_text(bg, quote, theme, date):
     sd = ImageDraw.Draw(shadow)
     for i, line in enumerate(lines):
         lw = d.textlength(line, font=font)
-        sd.text(((W - lw) / 2, top + i * lh + 8), line, font=font, fill=(0, 0, 0, 200))
+        sd.text(((W - lw) / 2, top + i * lh + 8), line, font=font, fill=(0, 0, 0, 210))
     shadow = shadow.filter(ImageFilter.GaussianBlur(18))
 
+    # words drawn one by one so the key phrase can take the accent colour
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    wi = 0
     for i, line in enumerate(lines):
-        lw = d.textlength(line, font=font)
-        d.text(((W - lw) / 2, top + i * lh), line, font=font, fill=(244, 244, 240, 255))
+        x = (W - d.textlength(line, font=font)) / 2
+        for w in line.split():
+            colour = hi if wi >= first_hi else white
+            if wi >= first_hi:
+                gd.text((x, top + i * lh), w, font=font, fill=acc + (120,))
+            d.text((x, top + i * lh), w, font=font, fill=colour + (255,))
+            x += d.textlength(w, font=font) + space
+            wi += 1
+    glow = glow.filter(ImageFilter.GaussianBlur(28))
 
-    # small spaced label below
+    # small spaced label below: streak counter + theme
     small = ImageFont.truetype(str(FONT_LIGHT), 54)
-    label = f"{theme.upper()}  \u00b7  {date.strftime('%d %b %Y').upper()}"
+    label = f"DAY {day_no}  \u00b7  {theme.upper()}" if day_no else theme.upper()
     spaced = " ".join(label)
     sw = d.textlength(spaced, font=small)
     d.text(((W - sw) / 2, top + block_h + 90), spaced, font=small, fill=acc + (210,))
 
     out = Image.alpha_composite(img, shadow)
+    out = Image.alpha_composite(out, glow)
     out = Image.alpha_composite(out, layer)
     return out.convert("RGB")
 
@@ -346,7 +430,10 @@ def main():
     if bg is None:
         bg = procedural_background(theme, design, np.random.default_rng(rng.randrange(2**32)))
 
-    final = render_text(bg, quote, theme, today)
+    # streak: days since the very first wallpaper (day 1 = first day of the system)
+    start = dt.date.fromisoformat(history[0]["date"]) if history else today
+    day_no = (today - start).days + 1
+    final = render_text(bg, quote, theme, today, day_no)
 
     # write atomically, then verify by re-opening before publishing
     OUT.mkdir(exist_ok=True); ARCHIVE.mkdir(exist_ok=True)
