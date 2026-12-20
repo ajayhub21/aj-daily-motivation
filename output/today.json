@@ -1,14 +1,14 @@
 {
   "date": "2026-12-20",
-  "quote": "Discomfort Is the Entry Fee.",
+  "quote": "Small Steps Daily.",
   "theme": "mindset",
   "design": "horizon",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1287633,
-  "sha256": "953db37c2eb7881ad5da43a8aad03aed353d3301af50ebee7205fa19c395576d",
+  "bytes": 1056793,
+  "sha256": "5bffc73264faea2052159b9858ba0925c7abc065f69f1b300f87c5b9a3b233cf",
   "file": "output/archive/2026-12-20.jpg",
-  "generated_at": "2026-12-20T15:09:55+05:30"
+  "generated_at": "2026-12-20T16:11:13+05:30"
 }
