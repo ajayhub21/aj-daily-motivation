@@ -1,0 +1,56 @@
+name: Daily wallpaper
+
+on:
+  schedule:
+    # 23:30 UTC = 05:00 IST. GitHub can delay scheduled runs by 5-30 min,
+    # so this leaves a full hour before the 06:00 phone automation.
+    - cron: "30 23 * * *"
+    # Backup run at 05:30 IST - does nothing if 05:00 already succeeded.
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      regenerate:
+        description: "Regenerate today's wallpaper even if it exists (new quote)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-wallpaper
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow numpy
+
+      - run: sudo apt-get install -y -qq fonts-inter
+
+      - name: Generate wallpaper
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}     # optional; leave unset for the free mode
+          IMAGE_MODE: ${{ vars.IMAGE_MODE }}                 # optional: "procedural" to keep LLM quotes but skip paid images
+          REGENERATE: ${{ inputs.regenerate && '1' || '' }}
+        run: python scripts/generate.py
+
+      - name: Commit and push
+        run: |
+          git config user.name  "wallpaper-bot"
+          git config user.email "wallpaper-bot@users.noreply.github.com"
+          git add -A output history.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit"
+          else
+            git commit -m "Wallpaper $(TZ=Asia/Kolkata date +%F)"
+            git push
+          fi
