@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "date": "2026-12-20",
+    "quote": "Discomfort Is the Entry Fee.",
+    "theme": "mindset",
+    "design": "horizon",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-20.jpg"
+  }
+]
