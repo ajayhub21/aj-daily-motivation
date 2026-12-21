@@ -7,5 +7,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-20.jpg"
+  },
+  {
+    "date": "2026-12-21",
+    "quote": "Code Daily. Grow Daily.",
+    "theme": "career",
+    "design": "beam",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-21.jpg"
   }
 ]

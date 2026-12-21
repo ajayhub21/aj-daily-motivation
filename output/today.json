@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-20",
-  "quote": "Small Steps Daily.",
-  "theme": "mindset",
-  "design": "horizon",
+  "date": "2026-12-21",
+  "quote": "Code Daily. Grow Daily.",
+  "theme": "career",
+  "design": "beam",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1056793,
-  "sha256": "5bffc73264faea2052159b9858ba0925c7abc065f69f1b300f87c5b9a3b233cf",
-  "file": "output/archive/2026-12-20.jpg",
-  "generated_at": "2026-12-20T16:15:28+05:30"
+  "bytes": 1212761,
+  "sha256": "3e39b0b46b6e31792e74c04f6d2e8c7704e7830ccb1382bea0768532dd124bee",
+  "file": "output/archive/2026-12-21.jpg",
+  "generated_at": "2026-12-21T08:00:07+05:30"
 }
