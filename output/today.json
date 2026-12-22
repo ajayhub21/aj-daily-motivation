@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-21",
-  "quote": "Code Daily. Grow Daily.",
-  "theme": "career",
-  "design": "beam",
+  "date": "2026-12-22",
+  "quote": "Move Every Day.",
+  "theme": "fitness",
+  "design": "ridge",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1212761,
-  "sha256": "3e39b0b46b6e31792e74c04f6d2e8c7704e7830ccb1382bea0768532dd124bee",
-  "file": "output/archive/2026-12-21.jpg",
-  "generated_at": "2026-12-21T08:00:07+05:30"
+  "bytes": 868170,
+  "sha256": "84475b8c014547fdc88deb6d40829f88d43be74339d8853e9e88e58ef468d99a",
+  "file": "output/archive/2026-12-22.jpg",
+  "generated_at": "2026-12-22T09:35:03+05:30"
 }
