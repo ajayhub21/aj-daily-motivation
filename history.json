@@ -25,5 +25,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-22.jpg"
+  },
+  {
+    "date": "2026-12-23",
+    "quote": "One Concept a Day.",
+    "theme": "career",
+    "design": "monolith",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-23.jpg"
   }
 ]

@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-22",
-  "quote": "Move Every Day.",
-  "theme": "fitness",
-  "design": "ridge",
+  "date": "2026-12-23",
+  "quote": "One Concept a Day.",
+  "theme": "career",
+  "design": "monolith",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 868170,
-  "sha256": "84475b8c014547fdc88deb6d40829f88d43be74339d8853e9e88e58ef468d99a",
-  "file": "output/archive/2026-12-22.jpg",
-  "generated_at": "2026-12-22T09:35:03+05:30"
+  "bytes": 1022271,
+  "sha256": "46eaa1f4b0b621464e0cb1bc01f37f76b5a73278b69edda34388ca52f089c452",
+  "file": "output/archive/2026-12-23.jpg",
+  "generated_at": "2026-12-23T09:02:26+05:30"
 }
