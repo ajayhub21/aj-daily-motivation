@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-23",
-  "quote": "One Concept a Day.",
-  "theme": "career",
-  "design": "monolith",
+  "date": "2026-12-24",
+  "quote": "Freedom Is Earned.",
+  "theme": "money",
+  "design": "grid",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1022271,
-  "sha256": "46eaa1f4b0b621464e0cb1bc01f37f76b5a73278b69edda34388ca52f089c452",
-  "file": "output/archive/2026-12-23.jpg",
-  "generated_at": "2026-12-23T09:02:26+05:30"
+  "bytes": 1026958,
+  "sha256": "c508a97a0ff3e0d96c55d55e4f53d3424580b5e8e560b7cd8f87c91479d5e55a",
+  "file": "output/archive/2026-12-24.jpg",
+  "generated_at": "2026-12-24T09:07:03+05:30"
 }
