@@ -43,5 +43,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-24.jpg"
+  },
+  {
+    "date": "2026-12-25",
+    "quote": "No More Excuses.",
+    "theme": "mindset",
+    "design": "horizon",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-25.jpg"
   }
 ]

@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-24",
-  "quote": "Freedom Is Earned.",
-  "theme": "money",
-  "design": "grid",
+  "date": "2026-12-25",
+  "quote": "No More Excuses.",
+  "theme": "mindset",
+  "design": "horizon",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1026958,
-  "sha256": "c508a97a0ff3e0d96c55d55e4f53d3424580b5e8e560b7cd8f87c91479d5e55a",
-  "file": "output/archive/2026-12-24.jpg",
-  "generated_at": "2026-12-24T09:07:03+05:30"
+  "bytes": 1055871,
+  "sha256": "7e80b503219912bd66a28b50755a3d239b75b0678c27b4d64745863ae5d4a4ab",
+  "file": "output/archive/2026-12-25.jpg",
+  "generated_at": "2026-12-25T08:48:46+05:30"
 }
