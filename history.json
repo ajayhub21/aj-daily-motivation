@@ -52,5 +52,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-25.jpg"
+  },
+  {
+    "date": "2026-12-26",
+    "quote": "Stronger Every Rep.",
+    "theme": "fitness",
+    "design": "beam",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-26.jpg"
   }
 ]
