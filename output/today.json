@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-26",
-  "quote": "Stronger Every Rep.",
-  "theme": "fitness",
-  "design": "beam",
+  "date": "2026-12-27",
+  "quote": "Decide and Go.",
+  "theme": "mindset",
+  "design": "monolith",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1096115,
-  "sha256": "d13160fe8255d5cc4b19a9acfea9e68782d42b2396d83a1742463109112dd3fe",
-  "file": "output/archive/2026-12-26.jpg",
-  "generated_at": "2026-12-26T08:46:48+05:30"
+  "bytes": 968220,
+  "sha256": "9d0f1a67f63f5790a92e62a663b1bb3718a938e2e8f0d05a5e8d18642b62fff3",
+  "file": "output/archive/2026-12-27.jpg",
+  "generated_at": "2026-12-27T08:14:48+05:30"
 }

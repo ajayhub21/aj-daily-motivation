@@ -61,5 +61,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-26.jpg"
+  },
+  {
+    "date": "2026-12-27",
+    "quote": "Decide and Go.",
+    "theme": "mindset",
+    "design": "monolith",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-27.jpg"
   }
 ]
