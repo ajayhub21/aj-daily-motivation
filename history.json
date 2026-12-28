@@ -70,5 +70,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-27.jpg"
+  },
+  {
+    "date": "2026-12-28",
+    "quote": "Build. Break. Learn.",
+    "theme": "career",
+    "design": "ridge",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-28.jpg"
   }
 ]

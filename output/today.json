@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-27",
-  "quote": "Decide and Go.",
-  "theme": "mindset",
-  "design": "monolith",
+  "date": "2026-12-28",
+  "quote": "Build. Break. Learn.",
+  "theme": "career",
+  "design": "ridge",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 968220,
-  "sha256": "9d0f1a67f63f5790a92e62a663b1bb3718a938e2e8f0d05a5e8d18642b62fff3",
-  "file": "output/archive/2026-12-27.jpg",
-  "generated_at": "2026-12-27T08:14:48+05:30"
+  "bytes": 968535,
+  "sha256": "99682a284c5c392003a931ba6edc4fc31f552d9e4f0ca952a5147e47f1a0b5bd",
+  "file": "output/archive/2026-12-28.jpg",
+  "generated_at": "2026-12-28T08:39:32+05:30"
 }
