@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-28",
-  "quote": "Build. Break. Learn.",
-  "theme": "career",
-  "design": "ridge",
+  "date": "2026-12-29",
+  "quote": "Earn Your Body.",
+  "theme": "fitness",
+  "design": "arc",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 968535,
-  "sha256": "99682a284c5c392003a931ba6edc4fc31f552d9e4f0ca952a5147e47f1a0b5bd",
-  "file": "output/archive/2026-12-28.jpg",
-  "generated_at": "2026-12-28T08:39:32+05:30"
+  "bytes": 980688,
+  "sha256": "68a7d39ce1d253842273e424e023196277440c8d56712d82a930d792d2c6027c",
+  "file": "output/archive/2026-12-29.jpg",
+  "generated_at": "2026-12-29T10:19:10+05:30"
 }
