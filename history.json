@@ -88,5 +88,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-29.jpg"
+  },
+  {
+    "date": "2026-12-30",
+    "quote": "Bet on Your Skills.",
+    "theme": "career",
+    "design": "horizon",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2026-12-30.jpg"
   }
 ]

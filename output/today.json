@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-29",
-  "quote": "Earn Your Body.",
-  "theme": "fitness",
-  "design": "arc",
+  "date": "2026-12-30",
+  "quote": "Bet on Your Skills.",
+  "theme": "career",
+  "design": "horizon",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 980688,
-  "sha256": "68a7d39ce1d253842273e424e023196277440c8d56712d82a930d792d2c6027c",
-  "file": "output/archive/2026-12-29.jpg",
-  "generated_at": "2026-12-29T10:19:10+05:30"
+  "bytes": 1095051,
+  "sha256": "e49e8611f8ac20be8d827911a87b5d522e95051e9763cedc9631329ac879e442",
+  "file": "output/archive/2026-12-30.jpg",
+  "generated_at": "2026-12-30T09:10:02+05:30"
 }
