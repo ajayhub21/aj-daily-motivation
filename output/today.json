@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-30",
-  "quote": "Bet on Your Skills.",
-  "theme": "career",
-  "design": "horizon",
+  "date": "2026-12-31",
+  "quote": "Want Less. Build More.",
+  "theme": "money",
+  "design": "beam",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1095051,
-  "sha256": "e49e8611f8ac20be8d827911a87b5d522e95051e9763cedc9631329ac879e442",
-  "file": "output/archive/2026-12-30.jpg",
-  "generated_at": "2026-12-30T09:10:02+05:30"
+  "bytes": 1132992,
+  "sha256": "059b74a706a30c161dc4d96a4915aaae4c1e90d101bd331bcf710fcdf816ede9",
+  "file": "output/archive/2026-12-31.jpg",
+  "generated_at": "2026-12-31T09:18:37+05:30"
 }
