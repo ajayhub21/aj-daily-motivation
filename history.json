@@ -106,5 +106,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2026-12-31.jpg"
+  },
+  {
+    "date": "2027-01-01",
+    "quote": "Focus on Today.",
+    "theme": "mindset",
+    "design": "grid",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2027-01-01.jpg"
   }
 ]

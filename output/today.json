@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-31",
-  "quote": "Want Less. Build More.",
-  "theme": "money",
-  "design": "beam",
+  "date": "2027-01-01",
+  "quote": "Focus on Today.",
+  "theme": "mindset",
+  "design": "grid",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1132992,
-  "sha256": "059b74a706a30c161dc4d96a4915aaae4c1e90d101bd331bcf710fcdf816ede9",
-  "file": "output/archive/2026-12-31.jpg",
-  "generated_at": "2026-12-31T09:18:37+05:30"
+  "bytes": 1051148,
+  "sha256": "9aa7795d7c8f54a97bb3e291d02728174fa2c9a7db059370dca0856a24098b0a",
+  "file": "output/archive/2027-01-01.jpg",
+  "generated_at": "2027-01-01T09:26:41+05:30"
 }
