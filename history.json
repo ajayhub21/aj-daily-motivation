@@ -115,5 +115,14 @@
     "quote_source": "bank",
     "background_source": "procedural",
     "file": "output/archive/2027-01-01.jpg"
+  },
+  {
+    "date": "2027-01-02",
+    "quote": "Pain Now. Pride Later.",
+    "theme": "fitness",
+    "design": "monolith",
+    "quote_source": "bank",
+    "background_source": "procedural",
+    "file": "output/archive/2027-01-02.jpg"
   }
 ]

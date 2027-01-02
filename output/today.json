@@ -1,14 +1,14 @@
 {
-  "date": "2027-01-01",
-  "quote": "Focus on Today.",
-  "theme": "mindset",
-  "design": "grid",
+  "date": "2027-01-02",
+  "quote": "Pain Now. Pride Later.",
+  "theme": "fitness",
+  "design": "monolith",
   "quote_source": "bank",
   "background_source": "procedural",
   "width": 2160,
   "height": 4680,
-  "bytes": 1051148,
-  "sha256": "9aa7795d7c8f54a97bb3e291d02728174fa2c9a7db059370dca0856a24098b0a",
-  "file": "output/archive/2027-01-01.jpg",
-  "generated_at": "2027-01-01T09:26:41+05:30"
+  "bytes": 943817,
+  "sha256": "fed7e4253346450434b5a6f6f268180c964d3e67e9738dbd6afea8e391ea50c0",
+  "file": "output/archive/2027-01-02.jpg",
+  "generated_at": "2027-01-02T09:07:46+05:30"
 }
